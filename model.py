@@ -5,9 +5,10 @@ import pickle
 
 # Create a Flask application instance
 app = Flask(__name__)
+CORS(app)
 
 # Enable CORS for all routes, allowing requests from any origin
-CORS(app,resources={r"/*":{"origins":"*"}})
+# CORS(app,resources={r"/*":{"origins":"*"}})
 
 
 loan_prediction = pickle.load(open('loan_prediction.pkl', 'rb'))
